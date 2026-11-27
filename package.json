@@ -1,0 +1,75 @@
+{
+  "name": "similarly",
+  "version": "1.0.0",
+  "description": "Compare how similar two strings are and find the best match in a list. Drop-in replacement for the deprecated string-similarity, with TypeScript types, Levenshtein, Jaro-Winkler and more. Zero dependencies.",
+  "keywords": [
+    "string-similarity",
+    "similarity",
+    "string-compare",
+    "fuzzy",
+    "fuzzy-match",
+    "fuzzy-search",
+    "best-match",
+    "dice-coefficient",
+    "levenshtein",
+    "damerau-levenshtein",
+    "edit-distance",
+    "jaro-winkler",
+    "jaro",
+    "jaccard",
+    "cosine-similarity",
+    "hamming",
+    "lcs",
+    "grapheme",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "CK Giri <ckgdev@gmail.com>",
+  "funding": "https://github.com/ckgiri/similarly?sponsor=1",
+  "homepage": "https://github.com/ckgiri/similarly",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ckgiri/similarly.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ckgiri/similarly/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "string-similarity": "^4.0.4",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
